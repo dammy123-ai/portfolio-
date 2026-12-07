@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nurat Lawal | DevOps Engineer</title>
+<meta name="description" content="DevOps engineer building secure, automated AWS delivery pipelines with Terraform, GitHub Actions, Docker and Kubernetes. Ten years of audited NHS laboratory operations behind the work.">
+<meta property="og:title" content="Nurat Lawal | DevOps Engineer">
+<meta property="og:description" content="Secure-by-default cloud infrastructure and CI/CD, backed by a decade in regulated environments.">
+<meta name="theme-color" content="#0c4a5e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--surface:#fff;--ink:#14202b;--muted:#4b5b69;--line:#cdd7df;--accent:#0c4a5e;--accent-2:#0b6e8a;--gate:#a8650d;--tint:#e1ebf0;--r:6px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a22;--surface:#16242e;--ink:#e8eff4;--muted:#a3b3c0;--line:#2a3b48;--accent:#6cc4dc;--accent-2:#6cc4dc;--gate:#e0a458;--tint:#1c2f3b}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;line-height:1.2;margin:0}
+a{color:var(--accent-2)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gate);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:.6rem 1rem;z-index:20}.skip:focus{left:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{font:600 1.05rem Sora,sans-serif;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}nav a:hover{color:var(--ink);text-decoration:underline}
+section{padding:4rem 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin-bottom:1.5rem}
+h3{font-size:1.15rem;margin-bottom:.4rem}
+p{margin:0 0 1rem;max-width:68ch}.muted{color:var(--muted)}
+.hero{padding:4.5rem 0 3.5rem}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);letter-spacing:-.02em;max-width:19ch;margin-bottom:1.1rem}
+.hero .lede{font-size:1.2rem;max-width:58ch}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.6rem 0 0}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:var(--r);font-weight:600;text-decoration:none;border:2px solid var(--accent);font-size:1rem;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--accent);color:#fff}.btn.s{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){.btn.p{color:#0f1a22}}
+.links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:1.2rem;font-size:.95rem}
+/* pipeline: the one memorable element */
+.pipe{margin-top:3rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem 1.4rem 1rem}
+.pipe h2{font-size:1rem;margin-bottom:.2rem}.pipe .muted{font-size:.9rem;margin-bottom:1.2rem}
+.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:0;counter-reset:s}
+.stages li{position:relative;padding:.9rem .5rem 0 0;font-size:.88rem;line-height:1.35}
+.stages li::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--line)}
+.stages li::after{content:"";position:absolute;top:-5px;left:0;width:14px;height:14px;border-radius:50%;background:var(--accent);animation:pop .5s both;animation-delay:calc(var(--i)*.35s + .3s)}
+.stages li::before{background:linear-gradient(var(--accent),var(--accent)) left/0 100% no-repeat,var(--line);animation:fill .35s both;animation-delay:calc(var(--i)*.35s + .3s)}
+.stages li.gate::after{background:var(--gate);border-radius:2px;transform:rotate(45deg)}
+.stages b{display:block;font-weight:600;margin-top:.5rem}
+@keyframes fill{to{background-size:100% 100%}}
+@keyframes pop{from{transform:scale(0)}}
+.stages li.gate::after{animation-name:popg}@keyframes popg{from{transform:rotate(45deg) scale(0)}}
+.legend{font-size:.85rem;color:var(--muted);margin:1rem 0 0}.legend i{display:inline-block;width:10px;height:10px;background:var(--gate);transform:rotate(45deg);margin-right:.4rem}
+@media (max-width:760px){.stages{grid-template-columns:1fr}.stages li{padding:0 0 1rem 2rem;border-left:4px solid var(--line);margin-left:6px}.stages li::before{display:none}.stages li::after{top:2px;left:-9px}.stages b{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.stages li::before,.stages li::after{animation:none}.stages li::before{background-size:100% 100%}html{scroll-behavior:auto}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.facts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem}
+.fact p{margin:0;font-size:.98rem}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem}
+.case dl{display:grid;grid-template-columns:11rem 1fr;gap:1.3rem 1.5rem;margin:1.4rem 0 0}
+.case dt{font:600 1rem Sora,sans-serif}.case dd{margin:0}.case dd p{margin:0 0 .6rem}.case ul{margin:0;padding-left:1.2rem}.case li{margin-bottom:.4rem}
+@media (max-width:760px){.case dl{grid-template-columns:1fr;gap:.3rem}.case dd{margin-bottom:1rem}}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.8rem 0 0}
+.tags li{background:var(--tint);padding:.2rem .65rem;border-radius:99px;font-size:.88rem}
+.evidence{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:.5rem}
+.ev{border:1px dashed var(--line);border-radius:var(--r);padding:.8rem 1rem;font-size:.95rem}
+.ev a{font-weight:600}.ev .todo{color:var(--gate)}
+.skills{display:grid;gap:1.4rem 2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.skills h3{font-size:1rem}.skills p{font-size:.98rem;margin:0}
+.tl{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:3px solid var(--line)}
+.tl>li{position:relative;margin-bottom:2rem}.tl>li::before{content:"";position:absolute;left:calc(-1.4rem - 8px);top:.45rem;width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl .when{font-size:.92rem;color:var(--muted);margin-bottom:.5rem}.tl ul{margin:0;padding-left:1.2rem}.tl li li{margin-bottom:.4rem}
+.how{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+form{display:grid;gap:1rem;max-width:560px}
+label{font-weight:600;font-size:.95rem;display:block;margin-bottom:.3rem}
+input,textarea{width:100%;padding:.7rem .8rem;border:1px solid var(--muted);border-radius:var(--r);font:inherit;background:var(--surface);color:var(--ink)}
+.err{color:#b3261e;font-size:.9rem;min-height:1.2em;margin-top:.2rem}@media (prefers-color-scheme:dark){.err{color:#ff9a90}}
+#status{font-weight:500}
+footer{padding:2rem 0;font-size:.9rem;color:var(--muted)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Nurat Lawal</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+  <h1>DevOps engineer who ships infrastructure you can audit.</h1>
+  <p class="lede">I build AWS environments, CI/CD pipelines and Kubernetes deployments that are secure by default and fully automated. I learned my discipline over ten years in NHS laboratories, where every change had to be documented, traceable and inspection-ready.</p>
+  <div class="cta">
+    <a class="btn p" href="#work">View my work</a>
+    <a class="btn s" href="#contact">Contact me</a>
+  </div>
+  <div class="links">
+    <a data-link="linkedin" href="#">LinkedIn</a>
+    <a data-link="github" href="#">GitHub</a>
+    <a href="Nurat_Lawal_CV_DevOps.docx" download>Download CV</a>
+  </div>
+
+  <div class="pipe">
+    <h2>The pipeline I built for my capstone</h2>
+    <p class="muted">Every merge to main runs through these stages automatically. Diamonds mark gates that can block a change.</p>
+    <ol class="stages">
+      <li style="--i:0"><b>Commit</b>GitHub pull request</li>
+      <li class="gate" style="--i:1"><b>Lint and test</b>Fails the merge if broken</li>
+      <li class="gate" style="--i:2"><b>SonarQube</b>Code quality gate</li>
+      <li class="gate" style="--i:3"><b>Build and Trivy</b>Image vulnerability scan</li>
+      <li style="--i:4"><b>Terraform</b>AWS via OIDC, no stored keys</li>
+      <li style="--i:5"><b>Deploy</b>k3s cluster, secrets from AWS</li>
+      <li style="--i:6"><b>Monitor</b>Prometheus and Grafana</li>
+    </ol>
+    <p class="legend"><i></i>Quality or security gate</p>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Featured project: Zuri Market, from commit to monitored production</h2>
+  <div class="case">
+    <p>A containerised e-commerce application (Node.js backend, React frontend) with a fully automated delivery pipeline on AWS. Built as the capstone for my DevOps training at 10Alytics.</p>
+    <ul class="tags" aria-label="Technologies">
+      <li>AWS</li><li>Terraform</li><li>GitHub Actions</li><li>Docker</li><li>Kubernetes (k3s)</li><li>SonarQube</li><li>Trivy</li><li>Prometheus</li><li>Grafana</li><li>Secrets Manager</li><li>Systems Manager</li>
+    </ul>
+    <dl>
+      <dt>The challenge</dt>
+      <dd><p>Deliver an application from commit to monitored production with no manual steps, and make security part of the pipeline rather than a review at the end.</p></dd>
+      <dt>The approach</dt>
+      <dd><p>Treat the environment as code and treat every default as a risk. Access, credentials and images each got a deliberate, least-privilege design instead of the convenient option.</p></dd>
+      <dt>What I built</dt>
+      <dd><ul>
+        <li>Multi-tier AWS infrastructure (VPC, public and private subnets, EC2, security groups) in modular Terraform with remote S3 state.</li>
+        <li>One GitHub Actions pipeline covering lint, tests, SonarQube and Trivy, for both services.</li>
+        <li>Multi-stage, non-root Docker builds for the backend and frontend.</li>
+        <li>Kubernetes (k3s) deployment with namespaces, RBAC, Services and Ingress, with secrets synced from AWS Secrets Manager.</li>
+        <li>Prometheus and Grafana installed with Helm, with dashboards for request rate, error rate and latency.</li>
+        <li>Continuous deployment: a merge to main provisions infrastructure and redeploys the app with no manual steps.</li>
+      </ul></dd>
+      <dt>Results</dt>
+      <dd><ul>
+        <li>No SSH anywhere. Node access runs through AWS Systems Manager Session Manager.</li>
+        <li>No static AWS credentials in CI. GitHub Actions authenticates with OIDC federation.</li>
+        <li>Scanning found real issues, including ten HIGH-severity CVEs from unused build tooling, which I removed from the final image instead of ignoring them.</li>
+        <li>Grafana is reached through a tunnelled session, so monitoring needs no exposed port.</li>
+      </ul></dd>
+      <dt>Evidence</dt>
+      <dd><div class="evidence" id="evidence"></div></dd>
+    </dl>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>Why my background matters for DevOps</h2>
+  <div class="two">
+    <div>
+      <p>I have spent over a decade in NHS laboratory and clinical research operations at King's College Hospital, working in environments where audits and inspections are routine. I now apply that mindset to cloud infrastructure.</p>
+      <p>My focus is infrastructure as code, CI/CD, containers and Kubernetes, with security built into the pipeline. I am looking for DevOps roles where reliability and compliance matter.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><h3>Documentation discipline</h3><p>I wrote and version-controlled SOPs and document control logs to audit standards. Runbooks and READMEs are the same habit.</p></div>
+      <div class="fact"><h3>Structured troubleshooting</h3><p>I ran CAPA and incident reporting (DATIX) in the lab, and I diagnose pipeline and cluster faults the same way: evidence first.</p></div>
+      <div class="fact"><h3>Delivering change safely</h3><p>I supported a LIMS implementation from requirements to deployment and user training, working with IT teams and suppliers.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills, all used in my capstone project</h2>
+  <div class="skills">
+    <div><h3>Cloud and infrastructure as code</h3><p>AWS (VPC, EC2, IAM, Secrets Manager, Systems Manager), Terraform with modules, remote state and multiple environments. The fundamentals carry over to Azure.</p></div>
+    <div><h3>CI/CD and security</h3><p>GitHub Actions, SonarQube quality gates, Trivy scanning, OIDC federated authentication, least-privilege access design.</p></div>
+    <div><h3>Containers and orchestration</h3><p>Docker (multi-stage, non-root), Kubernetes (k3s): namespaces, RBAC, Services, Ingress, Helm.</p></div>
+    <div><h3>Observability</h3><p>Prometheus and Grafana dashboards for request rate, error rate and latency.</p></div>
+    <div><h3>Scripting and tools</h3><p>Bash, Git and GitHub (branching, pull requests), Linux command line, networking fundamentals (VPC, subnets, security groups, routing).</p></div>
+    <div><h3>Working practices</h3><p>SOP and runbook writing, structured troubleshooting, audit and compliance reporting, clear communication with technical teams and suppliers.</p></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <ol class="tl">
+    <li>
+      <h3>DevOps training programme, 10Alytics</h3>
+      <div class="when">April 2026 to present</div>
+      <ul>
+        <li>Built the Zuri Market capstone described above: Terraform, GitHub Actions, Docker, Kubernetes and monitoring on AWS.</li>
+        <li>Hardened access by replacing SSH with Session Manager and static credentials with OIDC.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>Senior Assistant Technical Officer, King's College Hospital NHS Trust (Synnovis)</h3>
+      <div class="when">2022 to present · Immunochemistry research lab and diabetic laboratory</div>
+      <ul>
+        <li>Supported end-to-end implementation of a Laboratory Information Management System (LIMS) with IT teams and external suppliers.</li>
+        <li>Maintained SOPs, test methods and document control logs to meet audit and regulatory requirements.</li>
+        <li>Managed supplier liaison and inventory, and coordinated incident reporting and CAPA.</li>
+        <li>Supported regulatory inspection preparation.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>Medical Laboratory Assistant, King's College Hospital NHS Trust</h3>
+      <div class="when">2013 to 2022</div>
+      <ul>
+        <li>Gastrointestinal research lab: maintained GLP compliance, ran quality control against Westgard rules and supported clinical trial documentation.</li>
+        <li>Central specimen reception: administered multiple laboratory information systems (WinPath, OPMS, EPIC) for sample booking and tracking.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2 style="margin-top:3rem">Education and certifications</h2>
+  <div class="facts">
+    <div class="fact"><h3>MBA, Finance and International Business</h3><p>Cardiff Metropolitan University, 2010 to 2012</p></div>
+    <div class="fact"><h3>BSc (Hons) Chemistry</h3><p>Lagos State University, 2004 to 2008</p></div>
+    <div class="fact"><h3>Good Clinical Practice (GCP)</h3><p>MHRA certified. <span class="muted">Verification link to add.</span></p></div>
+    <div class="fact"><h3>Good Laboratory Practice (GLP)</h3><p><span class="muted">Issuer and date to add.</span></p></div>
+    <div class="fact"><h3>Clinical Trials (CTIMPs)</h3><p>Medicines for Human Use Regulation. <span class="muted">Date to add.</span></p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How I work</h2>
+  <div class="how">
+    <div class="fact"><h3>Automate, then document</h3><p>If I do something twice, it becomes a script or a pipeline step, and the README explains why.</p></div>
+    <div class="fact"><h3>Scan results are findings, not noise</h3><p>When a scanner flags something, I trace it to its cause and fix it rather than suppress it.</p></div>
+    <div class="fact"><h3>Least privilege by default</h3><p>Every credential, port and role has to justify its existence.</p></div>
+    <div class="fact"><h3>Clear handovers</h3><p>I write for the next engineer, as I did for the next technician in the lab.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>I am open to DevOps and cloud engineering roles in London and remote. Send me a message and I will reply by email.</p>
+  <form id="f" novalidate>
+    <div><label for="n">Your name</label><input id="n" name="name" autocomplete="name" required><div class="err" id="en"></div></div>
+    <div><label for="e">Your email</label><input id="e" name="email" type="email" autocomplete="email" required><div class="err" id="ee"></div></div>
+    <div><label for="m">Message</label><textarea id="m" name="message" rows="5" required></textarea><div class="err" id="em"></div></div>
+    <div><button class="btn p" type="submit">Send message</button> <span id="status" role="status"></span></div>
+  </form>
+  <p class="muted" style="margin-top:1rem">Prefer direct contact? <a data-link="email" href="#">Email</a> or <a data-link="linkedin" href="#">LinkedIn</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Nurat Lawal. London, UK.</div></footer>
+
+<script>
+// ===== EDIT THIS BLOCK =====
+// Leave a value as "" and the matching link is hidden or shown as a to-do.
+const CONFIG = {
+  email: "nuratlawal149@yahoo.com",
+  linkedin: "https://www.linkedin.com/in/nurat-lbb7735423",
+  github: "",        // e.g. "https://github.com/your-username"
+  repo: "",          // Zuri Market repository URL
+  demo: "",          // live demo URL, if any
+  architecture: "",  // image or page URL for the architecture diagram
+  dashboards: ""     // image or page URL for Grafana screenshots
+};
+// ===========================
+document.querySelectorAll('[data-link]').forEach(a=>{
+  const k=a.dataset.link, v=k==="email"?(CONFIG.email?"mailto:"+CONFIG.email:""):CONFIG[k];
+  if(v){a.href=v;if(k!=="email")a.target="_blank";a.rel="noopener"}else a.classList.add("hide");
+});
+const items=[["repo","Source repository","Terraform, pipeline and Kubernetes code"],["demo","Live demo","The storefront running on AWS"],["architecture","Architecture diagram","AWS, pipeline and cluster layout"],["dashboards","Grafana dashboards","Request rate, error rate and latency"]];
+document.getElementById("evidence").innerHTML=items.map(([k,t,d])=>{
+  const v=CONFIG[k];
+  return '<div class="ev">'+(v?'<a href="'+v+'" target="_blank" rel="noopener">'+t+'</a><br>'+d:t+'<br><span class="todo">Link to be added</span>')+'</div>';
+}).join("");
+const f=document.getElementById("f"),st=document.getElementById("status");
+const rules={n:v=>v.trim()?"":"Enter your name.",e:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())?"":"Enter a valid email address.",m:v=>v.trim().length>=10?"":"Enter a message of at least 10 characters."};
+f.addEventListener("submit",ev=>{
+  ev.preventDefault();let ok=true,first=null;
+  for(const k in rules){const el=document.getElementById(k),msg=rules[k](el.value);
+    document.getElementById("e"+k).textContent=msg;el.setAttribute("aria-invalid",msg?"true":"false");
+    if(msg){ok=false;first=first||el}}
+  if(!ok){st.textContent="";first.focus();return}
+  const body=encodeURIComponent(document.getElementById("m").value+"\n\nFrom: "+document.getElementById("n").value+" ("+document.getElementById("e").value+")");
+  window.location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Portfolio enquiry from "+document.getElementById("n").value)+"&body="+body;
+  st.textContent="Opening your email app to send this.";
+});
+</script>
+</body>
+</html>
